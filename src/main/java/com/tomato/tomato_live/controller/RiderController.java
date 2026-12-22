@@ -22,7 +22,7 @@ public class RiderController {
 
     @PostMapping("/{riderId}/location")
     public ResponseEntity<Object> updateLocation(@PathVariable Long riderId, @RequestBody LocationRequest req) {
-        Rider r = dispatchService.updateRiderLocation(riderId, req.lat(), req.lng(), req.online());
+        Rider r = dispatchService.updateRiderLocation(riderId, req.lat(), req.lng(), req.online() != null ? req.online() : true);
         return ResponseEntity.ok(java.util.Map.of(
                 "riderId", r.getId(), "online", r.isOnline(),
                 "lat", r.getCurrentLat(), "lng", r.getCurrentLng()
@@ -57,5 +57,5 @@ public class RiderController {
         ));
     }
 
-    public record LocationRequest(Double lat, Double lng, boolean online) {}
+    public record LocationRequest(Double lat, Double lng, Boolean online) {}
 }
